@@ -18,6 +18,7 @@ This project investigates the deployment and benchmarking of three lightweight V
 
 The repository contains the complete benchmarking framework, deployment guides, benchmark scripts, datasets, benchmark results, research material, and final project documentation.
 
+**Keywords:** Vision-Language Models, Edge AI, NVIDIA Jetson Orin Nano, llama.cpp, Embedded AI, Computer Vision, Benchmarking, CUDA, GGUF
 ---
 
 # 🎯 Objectives
@@ -39,6 +40,15 @@ The repository contains the complete benchmarking framework, deployment guides, 
 | **Moondream2** | Lightweight Vision-Language Model optimized for edge deployment |
 
 All models were deployed using **4-bit GGUF quantization** with **llama.cpp** as the inference backend.
+
+---
+## 📂 Model Documentation
+
+| Model | Documentation |
+|------|---------------|
+| Gemma 4 | [gemma4/README.md](gemma4/README.md) |
+| Qwen2.5-VL 3B | [qwen2.5-vl/README.md](qwen2.5-vl/README.md) |
+| Moondream2 | [moondream2/README.md](moondream2/README.md) |
 
 ---
 
@@ -129,37 +139,29 @@ vlm-jetson-vlm-benchmark/
 │   └── 1024/
 │
 ├── gemma4/
+│   ├── README.md
 │   ├── benchmark_llama_server.py
-│   ├── gemma4-benchmark-guide.docx
-│   └── gemma4-deployment-summary.docx
+│   └── results/
 │
 ├── qwen2.5-vl/
+│   ├── README.md
 │   ├── benchmark_llama_server.py
-│   ├── qwen2.5-vl-benchmark-guide.docx
-│   └── qwen2.5-vl-environment-setup.docx
+│   └── results/
 │
 ├── moondream2/
+│   ├── README.md
 │   ├── benchmark_moondream2_master.py
-│   ├── moondream2-deployment-guide.pdf
-│   ├── moondream2-benchmark-execution-guide.pdf
-│   └── project-summary/
+│   └── results/
 │
 ├── results/
-│   ├── benchmark-reference.xlsx
 │   ├── gemma4/
+│   ├── qwen2.5-vl/
 │   ├── moondream2/
-│   └── qwen2.5-vl/
-│
-├── presentations/
-│   ├── benchmarking/
-│   ├── project-management/
-│   └── research/
-│       ├── models/
-│       └── tools/
+│   └── benchmark-reference.xlsx
 │
 ├── report/
-│   ├── FinalReport.docx
-│   └── FinalReport.pdf
+│   ├── FinalReport.pdf
+│   └── FinalReport.docx
 │
 └── README.md
 ```
@@ -186,11 +188,21 @@ This repository includes:
 
 # 🚀 Running the Benchmarks
 
-Each model directory contains:
+## General Workflow
 
-- Deployment or setup guide
-- Benchmark execution script
-- Supporting documentation
+Each model has its own deployment guide and benchmark script. The typical workflow is:
+
+1. Configure the Jetson Orin Nano.
+2. Download and prepare the model.
+3. Launch the inference server.
+4. Execute the benchmark script.
+5. Collect benchmark results and hardware telemetry.
+
+Refer to the individual model documentation for detailed instructions:
+
+- [Gemma 4](gemma4/README.md)
+- [Qwen2.5-VL](qwen2.5-vl/README.md)
+- [Moondream2](moondream2/README.md)
 
 General workflow:
 
