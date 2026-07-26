@@ -29,8 +29,8 @@ Memory usage and GPU utilization are collected separately using `tegrastats`.
 
 | Component | Version |
 |-----------|---------|
-| Runtime | llama.cpp |
-| Server | llama-server |
+| Runtime | NVIDIA Jetson AI Lab (`llama.cpp`) |
+| Server | `llama-server` |
 | Python | 3.10+ |
 | Quantization | Q4_K_S GGUF |
 | Model | Gemma 4 E2B IT |
@@ -158,23 +158,25 @@ Keep this terminal running during the benchmark.
 
 # Launch Gemma 4
 
-Launch the inference server using the official NVIDIA Jetson AI Lab Docker image.
+Launch the inference server using the official NVIDIA Jetson AI Lab deployment.
 
 ```bash
 sudo docker run -it --rm --pull always \
-    --runtime=nvidia \
-    --network host \
-    -v $HOME/.cache/huggingface:/root/.cache/huggingface \
-    ghcr.io/nvidia-ai-iot/llama_cpp:latest-jetson-orin \
-    llama-server \
-    -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_S
+  --runtime=nvidia \
+  --network host \
+  -v $HOME/.cache/huggingface:/root/.cache/huggingface \
+  ghcr.io/nvidia-ai-iot/llama_cpp:latest-jetson-orin \
+  llama-server \
+  -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_S
 ```
 
-The first execution automatically downloads the model.
+During the first execution, the required model is automatically downloaded from Hugging Face and cached locally. Subsequent executions reuse the cached model, eliminating the need to download it again.
 
 ---
 
 # Verify the Server
+
+After the inference server has started successfully, verify that it is operational.
 
 Health endpoint:
 
@@ -188,11 +190,13 @@ Expected response:
 {"status":"ok"}
 ```
 
-Verify the loaded model.
+Verify that the model has been loaded.
 
 ```bash
 curl http://localhost:8080/v1/models
 ```
+
+A valid JSON response confirms that the inference server is ready to receive benchmark requests.
 
 ---
 
@@ -315,20 +319,30 @@ sudo ss -ltnp | grep :8080
 
 ### CUDA not detected
 
-Rebuild `llama.cpp` with CUDA support or verify the Docker runtime.
+Verify that Docker has access to the NVIDIA runtime.
 
+```bash
+docker info | grep Runtime
+```
+
+If the NVIDIA runtime is unavailable, verify that the NVIDIA Container Toolkit has been installed correctly before launching the Jetson AI Lab container.
 ---
 
 ### Benchmark cannot connect
 
-Ensure
+Ensure the inference server is still running.
+
+```bash
+curl http://localhost:8080/health
+```
+
+Also verify that
 
 ```python
 SERVER_URL
 ```
 
-matches the running server.
-
+in `benchmark_llama_server.py` matches the running inference server.
 ---
 
 ### Out of memory
