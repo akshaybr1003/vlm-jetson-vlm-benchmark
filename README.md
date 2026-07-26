@@ -1,42 +1,60 @@
-# Benchmarking Vision-Language Models on NVIDIA Jetson Orin Nano 8 GB
+<div align="center">
 
-Performance evaluation of state-of-the-art Vision-Language Models (VLMs) on an NVIDIA Jetson Orin Nano 8 GB edge AI platform. This project benchmarks three lightweight quantized VLMs—**Gemma 4**, **Qwen2.5-VL 3B**, and **Moondream2**—under identical hardware and software conditions to compare latency, throughput, memory usage, GPU utilization, and qualitative performance. :contentReference[oaicite:0]{index=0}
+# 🚀 Benchmarking Vision-Language Models on NVIDIA Jetson Orin Nano 8 GB
 
----
+**A reproducible benchmarking framework for evaluating lightweight Vision-Language Models (VLMs) on edge AI hardware.**
 
-## Overview
+Performance evaluation of **Gemma 4**, **Qwen2.5-VL 3B**, and **Moondream2** using standardized multimodal benchmark tasks on the NVIDIA Jetson Orin Nano 8 GB platform.
 
-Large Vision-Language Models have demonstrated impressive multimodal capabilities but are typically designed for high-end GPU servers. This project investigates how efficiently modern open-weight VLMs can be deployed on a resource-constrained edge device while maintaining useful inference performance.
-
-All benchmarks were executed on the same Jetson Orin Nano hardware using identical benchmark images, prompts, runtime configuration, and measurement methodology to ensure fair comparison across models. :contentReference[oaicite:1]{index=1}
+</div>
 
 ---
 
-## Models Evaluated
+# 📖 Overview
 
-- Gemma 4 (E2B-IT)
-- Qwen2.5-VL 3B
-- Moondream2
+Vision-Language Models (VLMs) have become increasingly capable of performing multimodal tasks such as object recognition, scene understanding, optical character recognition (OCR), and visual reasoning. While these models perform exceptionally well on high-end GPU systems, deploying them on resource-constrained edge devices remains a significant challenge.
 
-Each model was deployed using 4-bit GGUF quantization and evaluated on standardized multimodal benchmark tasks. :contentReference[oaicite:2]{index=2}
+This project investigates the deployment and benchmarking of three lightweight open-weight Vision-Language Models on an **NVIDIA Jetson Orin Nano 8 GB** edge AI platform. Each model was evaluated under identical hardware and software conditions using the same benchmark images, prompts, runtime configuration, and telemetry collection methodology to enable a fair comparison of computational performance, resource utilization, and response quality.
 
 ---
 
-## Hardware
+# 🎯 Objectives
 
-- NVIDIA Jetson Orin Nano 8 GB
-- Seeed Studio reComputer J30
-- NVIDIA Ampere GPU
-- 1024 CUDA Cores
-- 32 Tensor Cores
-- 8 GB LPDDR5 Unified Memory
-- 68 GB/s Memory Bandwidth
-
-:contentReference[oaicite:3]{index=3}
+- Benchmark multiple Vision-Language Models on edge hardware.
+- Compare deployment efficiency under identical conditions.
+- Measure latency, throughput, memory usage, and GPU utilization.
+- Evaluate qualitative performance across common multimodal tasks.
+- Provide a reproducible benchmarking framework for future research.
 
 ---
 
-## Software Environment
+# 🤖 Models Evaluated
+
+| Model | Description |
+|--------|-------------|
+| **Gemma 4 (E2B-IT)** | High-quality multimodal reasoning and OCR |
+| **Qwen2.5-VL 3B** | Strong multilingual OCR and balanced visual understanding |
+| **Moondream2** | Lightweight Vision-Language Model optimized for edge deployment |
+
+All models were deployed using **4-bit GGUF quantization** with **llama.cpp** as the inference backend.
+
+---
+
+# 🖥 Hardware Platform
+
+| Component | Specification |
+|------------|---------------|
+| Platform | NVIDIA Jetson Orin Nano 8 GB |
+| Carrier Board | Seeed Studio reComputer J30 |
+| GPU | NVIDIA Ampere |
+| CUDA Cores | 1024 |
+| Tensor Cores | 32 |
+| Memory | 8 GB LPDDR5 Unified Memory |
+| Memory Bandwidth | 68 GB/s |
+
+---
+
+# ⚙ Software Environment
 
 - NVIDIA JetPack 6.2.2
 - Linux for Tegra (L4T 36.5.0)
@@ -46,39 +64,39 @@ Each model was deployed using 4-bit GGUF quantization and evaluated on standardi
 - tegrastats
 - jtop (jetson-stats)
 
-:contentReference[oaicite:4]{index=4}
-
 ---
 
-## Benchmark Tasks
+# 🧪 Benchmark Methodology
 
-Each model was evaluated using three representative multimodal tasks.
+Each model was evaluated using identical benchmark conditions.
 
-### TC1 — Object Recognition
+### Benchmark Tasks
 
-Identify multiple objects present within an urban street scene.
+### 📸 Object Recognition
 
-### TC2 — Scene Understanding
+Identify multiple objects within a complex urban environment.
 
-Describe the activities, interactions, and context present within a complex image.
+### 🏙 Scene Understanding
 
-### TC3 — OCR + Reasoning
+Interpret activities, interactions, and contextual relationships within a scene.
 
-Extract multilingual text from an airport sign and explain its meaning.
+### 🔤 OCR + Reasoning
 
-Each task was evaluated at three different image resolutions:
+Extract multilingual text from an image and explain its meaning.
+
+### Image Resolutions
 
 - 280 × 280
 - 512 × 512
 - 1024 × 1024
 
-using identical prompts for every model. :contentReference[oaicite:5]{index=5}
+Every model receives the **same prompt**, **same image**, and **same runtime configuration** to ensure fair comparison.
 
 ---
 
-## Metrics Evaluated
+# 📊 Performance Metrics
 
-### Quantitative Metrics
+## Quantitative
 
 - Time to First Token (TTFT)
 - Generation Throughput (tokens/sec)
@@ -87,7 +105,7 @@ using identical prompts for every model. :contentReference[oaicite:5]{index=5}
 - Average GPU Utilization
 - Peak GPU Utilization
 
-### Qualitative Metrics
+## Qualitative
 
 - Object Recognition
 - Scene Understanding
@@ -95,107 +113,118 @@ using identical prompts for every model. :contentReference[oaicite:5]{index=5}
 - Response Completeness
 - Hallucination Analysis
 
-:contentReference[oaicite:6]{index=6}
-
 ---
 
-## Repository Structure
+# 📁 Repository Structure
 
-```
-BenchmarkImages/
+```text
+.
+├── BenchmarkImages/
+│   ├── 280/
+│   ├── 512/
+│   └── 1024/
 │
-├── 280/
-├── 512/
-└── 1024/
-
-Gemma4/
+├── Gemma4/
+│   ├── Deployment Guide
+│   ├── Benchmark Script
+│   └── Supporting Files
 │
-├── Benchmark Script
-├── Deployment Guide
-└── Supporting Files
-
-Qwen/
+├── Qwen/
+│   ├── Environment Setup
+│   ├── Benchmark Script
+│   └── Supporting Files
 │
-├── Benchmark Script
-├── Environment Setup
-└── Supporting Files
-
-Moondream2/
+├── Moondream2/
+│   ├── Deployment Guide
+│   ├── Benchmark Guide
+│   ├── Benchmark Script
+│   └── Supporting Files
 │
-├── Benchmark Script
-├── Deployment Guide
-├── Benchmark Guide
-└── Supporting Files
-
-Results/
+├── Results/
+│   ├── Gemma4
+│   ├── Qwen
+│   ├── Moondream2
+│   └── Summary
 │
-├── Gemma4
-├── Qwen
-├── Moondream2
-└── Summary
-
-Presentations/
-
-Report/
+├── Presentations/
+│
+└── Report/
 ```
 
 ---
 
-## Running the Benchmarks
+# 🚀 Getting Started
 
 Each model includes its own deployment guide and benchmark script.
 
 General workflow:
 
-1. Configure the Jetson device.
+1. Prepare the Jetson platform.
 2. Deploy the selected model.
-3. Start the inference server.
+3. Launch the inference server.
 4. Execute the benchmark script.
 5. Record hardware telemetry.
-6. Export benchmark results as CSV.
+6. Export benchmark results.
 
-Refer to the model-specific guides for complete deployment instructions.
+Refer to the deployment documentation inside each model folder for detailed setup instructions.
 
 ---
 
-## Results
+# 📈 Repository Contents
 
-The repository contains:
+This repository includes:
 
+- Benchmark scripts
+- Benchmark image dataset
+- Deployment guides
+- Environment setup guides
 - Raw benchmark CSV files
 - Consolidated benchmark summaries
-- Hardware telemetry
-- Benchmark scripts
-- Deployment documentation
-- Project report
-- Presentation material
+- Project presentation
+- Final project report
 
 ---
 
-## Team
+# 👥 Project Team
 
-- Akshay Bengaluru Ravindra
-- Maheen Amjad
-- Karthik Bhadravathi Chandrashekharaiah
-- Sebastian Medina Garza
-- Shahab Heidaribali
+| Member | Primary Contribution |
+|---------|----------------------|
+| **Akshay Bengaluru Ravindra** | Benchmark Design, Automation Framework, Evaluation & Technical Documentation |
+| **Maheen Amjad** | Qwen2.5-VL Deployment & Benchmarking |
+| **Karthik Bhadravathi Chandrashekharaiah** | Moondream2 Deployment & Benchmarking |
+| **Sebastian Medina Garza** | Gemma 4 Deployment & Benchmarking |
+| **Shahab Heidaribali** | Documentation, Literature Review & Presentation |
 
-Project Supervisor
+### Supervisor
 
-Prof. Dr. Thomas Schumann
+**Prof. Dr. Thomas Schumann**
 
-:contentReference[oaicite:7]{index=7}
-
----
-
-## Citation
-
-If you use this repository in your research or academic work, please cite:
-
-**Benchmarking Study of State-of-the-Art Vision-Language Models (VLMs) on the NVIDIA Jetson Orin Nano 8 GB**, Hochschule Darmstadt, Summer Semester 2026.
+Hochschule Darmstadt – University of Applied Sciences
 
 ---
 
-## Acknowledgements
+# 🔮 Future Work
 
-We thank Prof. Dr. Thomas Schumann for his guidance throughout the project and the project team for their collaborative contributions to model deployment, benchmarking, automation, evaluation, and documentation. :contentReference[oaicite:8]{index=8}
+Potential extensions of this benchmarking framework include:
+
+- Multi-camera edge AI deployments
+- Real-time video benchmarking
+- Additional Vision-Language Models
+- Energy efficiency analysis
+- Hardware-in-the-loop benchmarking
+- Automated benchmarking dashboards
+
+---
+
+# 📚 Citation
+
+If you use this repository in academic work, please cite:
+
+> **Benchmarking Study of State-of-the-Art Vision-Language Models (VLMs) on the NVIDIA Jetson Orin Nano 8 GB**  
+> Hochschule Darmstadt – Summer Semester 2026
+
+---
+
+# 🙏 Acknowledgements
+
+We thank **Prof. Dr. Thomas Schumann** for his guidance, valuable feedback, and continuous support throughout this project. We also thank every team member whose collaboration made this benchmarking study possible.
