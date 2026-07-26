@@ -122,11 +122,14 @@ cd vlm-jetson-vlm-benchmark/qwen2.5-vl
 ---
 
 # Build llama.cpp
+This step compiles a CUDA-enabled version of llama.cpp for the NVIDIA Jetson Orin Nano. The resulting binaries are used to run the Qwen2.5-VL inference server.
 
 Clone llama.cpp.
 
 ```bash
-git clone https://github.com/ggml-org/llama.cpp.git
+cd ~
+
+git clone https://github.com/ggml-org/llama.cpp
 
 cd llama.cpp
 ```
@@ -137,13 +140,15 @@ Configure CMake.
 cmake -B build \
 -DGGML_CUDA=ON \
 -DCMAKE_CUDA_ARCHITECTURES=87 \
--DCMAKE_BUILD_TYPE=Release
+-DCUDA_TOOLKIT_ROOT_DIR=/usr/local/cuda
+
 ```
 
 Compile.
 
 ```bash
-cmake --build build --config Release -j"$(nproc)"
+
+cmake --build build --config Release -j4
 ```
 
 ---
@@ -447,4 +452,4 @@ Hardware telemetry provides:
 
 # Citation
 
-If you use this repository, please cite the accompanying project report.
+If you use this repository or reproduce the benchmark workflow, please cite the accompanying project report and reference this GitHub repository.
