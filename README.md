@@ -138,20 +138,28 @@ vlm-jetson-vlm-benchmark/
 │   ├── 512/
 │   └── 1024/
 │
+vlm-jetson-vlm-benchmark/
+│
+├── benchmark-images/
+│
 ├── gemma4/
 │   ├── README.md
 │   ├── benchmark_llama_server.py
-│   └── results/
+│   ├── gemma4-benchmark-guide.docx
+│   └── gemma4-deployment-summary.docx
 │
 ├── qwen2.5-vl/
 │   ├── README.md
 │   ├── benchmark_llama_server.py
-│   └── results/
+│   ├── qwen2.5-vl-benchmark-guide.docx
+│   └── qwen2.5-vl-environment-setup.docx
 │
 ├── moondream2/
+│   ├── project-summary/
 │   ├── README.md
 │   ├── benchmark_moondream2_master.py
-│   └── results/
+│   ├── moondream2-benchmark-execution-guide.pdf
+│   └── moondream2-deployment-guide.pdf
 │
 ├── results/
 │   ├── gemma4/
