@@ -14,7 +14,9 @@ Performance evaluation of **Gemma 4**, **Qwen2.5-VL 3B**, and **Moondream2** usi
 
 Vision-Language Models (VLMs) have become increasingly capable of performing multimodal tasks such as object recognition, scene understanding, optical character recognition (OCR), and visual reasoning. While these models perform exceptionally well on high-end GPU systems, deploying them on resource-constrained edge devices remains a significant challenge.
 
-This project investigates the deployment and benchmarking of three lightweight open-weight Vision-Language Models on an **NVIDIA Jetson Orin Nano 8 GB** edge AI platform. Each model was evaluated under identical hardware and software conditions using the same benchmark images, prompts, runtime configuration, and telemetry collection methodology to enable a fair comparison of computational performance, resource utilization, and response quality.
+This project investigates the deployment and benchmarking of three lightweight Vision-Language Models on an **NVIDIA Jetson Orin Nano 8 GB** edge AI platform. Each model was evaluated under identical hardware and software conditions using the same benchmark images, prompts, runtime configuration, and telemetry collection methodology to enable a fair comparison of computational performance, resource utilization, and response quality.
+
+The repository contains the complete benchmarking framework, deployment guides, benchmark scripts, datasets, benchmark results, research material, and final project documentation.
 
 ---
 
@@ -60,6 +62,7 @@ All models were deployed using **4-bit GGUF quantization** with **llama.cpp** as
 - Linux for Tegra (L4T 36.5.0)
 - CUDA 12.6
 - llama.cpp
+- llama-server
 - Python 3.10
 - tegrastats
 - jtop (jetson-stats)
@@ -68,9 +71,9 @@ All models were deployed using **4-bit GGUF quantization** with **llama.cpp** as
 
 # 🧪 Benchmark Methodology
 
-Each model was evaluated using identical benchmark conditions.
+Each model was evaluated under identical benchmark conditions.
 
-### Benchmark Tasks
+## Benchmark Tasks
 
 ### 📸 Object Recognition
 
@@ -82,15 +85,15 @@ Interpret activities, interactions, and contextual relationships within a scene.
 
 ### 🔤 OCR + Reasoning
 
-Extract multilingual text from an image and explain its meaning.
+Extract visible text from an image and explain its meaning.
 
-### Image Resolutions
+## Image Resolutions
 
 - 280 × 280
 - 512 × 512
 - 1024 × 1024
 
-Every model receives the **same prompt**, **same image**, and **same runtime configuration** to ensure fair comparison.
+Every model receives the **same prompt**, **same image**, and **same runtime configuration** to ensure a fair comparison.
 
 ---
 
@@ -118,44 +121,76 @@ Every model receives the **same prompt**, **same image**, and **same runtime con
 # 📁 Repository Structure
 
 ```text
-.
-├── BenchmarkImages/
+vlm-jetson-vlm-benchmark/
+
+├── benchmark-images/
 │   ├── 280/
 │   ├── 512/
 │   └── 1024/
 │
-├── Gemma4/
-│   ├── Deployment Guide
-│   ├── Benchmark Script
-│   └── Supporting Files
+├── gemma4/
+│   ├── benchmark_llama_server.py
+│   ├── gemma4-benchmark-guide.docx
+│   └── gemma4-deployment-summary.docx
 │
-├── Qwen/
-│   ├── Environment Setup
-│   ├── Benchmark Script
-│   └── Supporting Files
+├── qwen2.5-vl/
+│   ├── benchmark_llama_server.py
+│   ├── qwen2.5-vl-benchmark-guide.docx
+│   └── qwen2.5-vl-environment-setup.docx
 │
-├── Moondream2/
-│   ├── Deployment Guide
-│   ├── Benchmark Guide
-│   ├── Benchmark Script
-│   └── Supporting Files
+├── moondream2/
+│   ├── benchmark_moondream2_master.py
+│   ├── moondream2-deployment-guide.pdf
+│   ├── moondream2-benchmark-execution-guide.pdf
+│   └── project-summary/
 │
-├── Results/
-│   ├── Gemma4
-│   ├── Qwen
-│   ├── Moondream2
-│   └── Summary
+├── results/
+│   ├── benchmark-reference.xlsx
+│   ├── gemma4/
+│   ├── moondream2/
+│   └── qwen2.5-vl/
 │
-├── Presentations/
+├── presentations/
+│   ├── benchmarking/
+│   ├── project-management/
+│   └── research/
+│       ├── models/
+│       └── tools/
 │
-└── Report/
+├── report/
+│   ├── FinalReport.docx
+│   └── FinalReport.pdf
+│
+└── README.md
 ```
 
 ---
 
-# 🚀 Getting Started
+# 📂 Repository Contents
 
-Each model includes its own deployment guide and benchmark script.
+This repository includes:
+
+- Benchmark image dataset
+- Benchmark execution scripts
+- Deployment guides
+- Environment setup documentation
+- Raw benchmark CSV files
+- Consolidated benchmark summaries
+- Benchmark reference sheet
+- Research presentations
+- Benchmark progress presentations
+- Project management presentations
+- Final project report
+
+---
+
+# 🚀 Running the Benchmarks
+
+Each model directory contains:
+
+- Deployment or setup guide
+- Benchmark execution script
+- Supporting documentation
 
 General workflow:
 
@@ -166,30 +201,36 @@ General workflow:
 5. Record hardware telemetry.
 6. Export benchmark results.
 
-Refer to the deployment documentation inside each model folder for detailed setup instructions.
+Refer to the documentation within each model folder for detailed deployment instructions.
 
 ---
 
-# 📈 Repository Contents
+# 📈 Results
 
-This repository includes:
+The repository contains:
 
-- Benchmark scripts
-- Benchmark image dataset
-- Deployment guides
-- Environment setup guides
 - Raw benchmark CSV files
-- Consolidated benchmark summaries
-- Project presentation
-- Final project report
+- Consolidated benchmark summary spreadsheets
+- Benchmark reference sheet
+- Final benchmark report
+
+covering all evaluated models and image resolutions.
 
 ---
 
-# 👥 Project Team
+# ⚠️ Model Weights
+
+**Model weights are not included in this repository.**
+
+Please download the required Vision-Language Model weights separately before running the benchmark scripts.
+
+---
+
+# 👥 Contributors
 
 | Member | Primary Contribution |
 |---------|----------------------|
-| **Akshay Bengaluru Ravindra** | Benchmark Design, Automation Framework, Evaluation & Technical Documentation |
+| **Akshay Bengaluru Ravindra** | Benchmark Design, Automation Framework, Evaluation, Technical Documentation, Repository Organization |
 | **Maheen Amjad** | Qwen2.5-VL Deployment & Benchmarking |
 | **Karthik Bhadravathi Chandrashekharaiah** | Moondream2 Deployment & Benchmarking |
 | **Sebastian Medina Garza** | Gemma 4 Deployment & Benchmarking |
@@ -197,8 +238,7 @@ This repository includes:
 
 ### Supervisor
 
-**Prof. Dr. Thomas Schumann**
-
+**Prof. Dr. Thomas Schumann**  
 Hochschule Darmstadt – University of Applied Sciences
 
 ---
@@ -209,7 +249,7 @@ Potential extensions of this benchmarking framework include:
 
 - Multi-camera edge AI deployments
 - Real-time video benchmarking
-- Additional Vision-Language Models
+- Evaluation of additional Vision-Language Models
 - Energy efficiency analysis
 - Hardware-in-the-loop benchmarking
 - Automated benchmarking dashboards
