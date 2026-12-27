@@ -324,6 +324,48 @@ head moondream2_benchmark_master_results.csv
 
 ---
 
+# Results
+
+Nine combinations (three tasks at three image resolutions) were each measured three times.
+The model gave the same answer in all three runs of every combination.
+
+## Performance
+
+Averages over the three tasks:
+
+| Resolution | Time to first token | End-to-end latency | Peak memory | Average power |
+|---|---|---|---|---|
+| 280 px | 1.43 s | 2.33 s | 3523 MB | 9.3 W |
+| 512 px | 1.43 s | 1.70 s | 3844 MB | 8.9 W |
+| 1024 px | 1.43 s | 1.64 s | 4303 MB | 8.8 W |
+
+## Model answers
+
+| Task | 280 px | 512 px | 1024 px |
+|---|---|---|---|
+| Object recognition | Full sentence about the street scene, partly invented | "1" | "1" |
+| Scene understanding | Correct: a photographer taking a picture of a seated person | Unrelated apology | Asks for a caption instead of answering |
+| OCR and reasoning | "BAGGAGE" | "Bagage" | "BAGGASI" |
+
+## What this means
+
+- **280 px is the only usable setting in this test.** At 512 px and 1024 px the object
+  recognition and scene understanding answers were unusable.
+- **The lower latency at higher resolutions is not a real gain.** The model simply wrote
+  fewer words: 23 tokens on average at 280 px, but only 8 at 512 px and 6 at 1024 px.
+- **Time to first token does not depend on the resolution.** It stayed at about 1.43 s.
+- **The OCR task was only partly solved.** The model read a word from the sign but never
+  explained its meaning, as the prompt asked.
+
+The test uses one image per task, so it shows behaviour in these cases and is not a general
+accuracy measurement. The cause of the poor answers at higher resolutions was not confirmed.
+
+The measurements are in [`results/moondream2`](../results/moondream2). The benchmark script
+was provided by Akshay Bengaluru Ravindra, and the Moondream2 runs were carried out by
+Karthik Bhadravathi Chandrashekharaiah.
+
+---
+
 # Troubleshooting
 
 ### Server not responding
